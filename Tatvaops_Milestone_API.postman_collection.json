@@ -1,0 +1,602 @@
+{
+	"info": {
+		"_postman_id": "milestone-api-v1",
+		"name": "Tatvaops Milestone API",
+		"description": "API collection for testing AI-powered milestone generation and management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "AI Generation",
+			"item": [
+				{
+					"name": "Generate Painting & Waterproofing Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Painting & Waterproofing\",\n  \"totalBudget\": 200000,\n  \"duration\": 30,\n  \"projectDetails\": \"Complete painting for 3BHK apartment including waterproofing of bathrooms\",\n  \"area\": \"1500 sq ft\",\n  \"milestonesCount\": 4\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Home Automation Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Home Automation\",\n  \"totalBudget\": 350000,\n  \"duration\": 40,\n  \"projectDetails\": \"Complete smart home automation with lighting, security, and climate control\",\n  \"area\": \"1400 sq ft\",\n  \"milestonesCount\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Residential Construction Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Residential Construction\",\n  \"totalBudget\": 5000000,\n  \"duration\": 180,\n  \"projectDetails\": \"New 2-storey villa construction - 2500 sq ft built-up area\",\n  \"area\": \"2500 sq ft\",\n  \"milestonesCount\": 8\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Solar Rooftop Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Solar Rooftop Installation\",\n  \"totalBudget\": 450000,\n  \"duration\": 45,\n  \"projectDetails\": \"5 kW solar rooftop system with net metering\",\n  \"area\": \"500 sq ft roof area\",\n  \"milestonesCount\": 6\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Home Interiors Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Home Interiors\",\n  \"totalBudget\": 800000,\n  \"duration\": 60,\n  \"projectDetails\": \"Complete interior design for 3BHK - modular kitchen, wardrobes, false ceiling\",\n  \"area\": \"1800 sq ft\",\n  \"milestonesCount\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Milestone CRUD",
+			"item": [
+				{
+					"name": "Create Milestones for Project",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceId\": \"6556a1b2c3d4e5f6a7b8c9d0\",\n  \"milestones\": [\n    {\n      \"sequence\": 1,\n      \"title\": \"Site Assessment & Material Procurement\",\n      \"description\": \"Initial site inspection and material ordering\",\n      \"amount\": 30000,\n      \"startDate\": \"2025-11-20\",\n      \"tentativeCompletionDate\": \"2025-11-25\",\n      \"estimatedDuration\": 5,\n      \"completionPercentage\": 25,\n      \"qualityChecks\": [\n        {\n          \"checkName\": \"Material Quality Verification\",\n          \"description\": \"Verify paint brands and material quality\",\n          \"criticalityLevel\": \"high\"\n        }\n      ]\n    },\n    {\n      \"sequence\": 2,\n      \"title\": \"Surface Preparation\",\n      \"description\": \"Wall preparation and primer application\",\n      \"amount\": 45000,\n      \"startDate\": \"2025-11-26\",\n      \"tentativeCompletionDate\": \"2025-12-03\",\n      \"estimatedDuration\": 8,\n      \"completionPercentage\": 50,\n      \"qualityChecks\": [\n        {\n          \"checkName\": \"Surface Smoothness Check\",\n          \"description\": \"Ensure walls are smooth and ready for painting\",\n          \"criticalityLevel\": \"high\"\n        }\n      ]\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/project/PROJECT123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"project",
+								"PROJECT123"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Milestones by Project ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/project/PROJECT123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"project",
+								"PROJECT123"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Milestone by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/:milestoneId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								":milestoneId"
+							],
+							"variable": [
+								{
+									"key": "milestoneId",
+									"value": "6556a1b2c3d4e5f6a7b8c9d1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Milestone",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated Site Assessment\",\n  \"description\": \"Updated description for site assessment\",\n  \"amount\": 35000\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/:milestoneId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								":milestoneId"
+							],
+							"variable": [
+								{
+									"key": "milestoneId",
+									"value": "6556a1b2c3d4e5f6a7b8c9d1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Milestone Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"in_progress\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/:milestoneId/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								":milestoneId",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "milestoneId",
+									"value": "6556a1b2c3d4e5f6a7b8c9d1"
+								}
+							]
+						},
+						"description": "Valid statuses: pending, in_progress, vendor_completed, customer_approved, payment_initiated, payment_completed, disputed"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Milestone",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/:milestoneId",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								":milestoneId"
+							],
+							"variable": [
+								{
+									"key": "milestoneId",
+									"value": "6556a1b2c3d4e5f6a7b8c9d1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "All Services Tests",
+			"item": [
+				{
+					"name": "Generate Electrical Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Electrical\",\n  \"totalBudget\": 120000,\n  \"duration\": 20,\n  \"projectDetails\": \"Complete electrical wiring for 3BHK apartment\",\n  \"area\": \"1500 sq ft\",\n  \"milestonesCount\": 4\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Plumbing Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Plumbing\",\n  \"totalBudget\": 80000,\n  \"duration\": 15,\n  \"projectDetails\": \"Complete plumbing installation with bathroom and kitchen fixtures\",\n  \"area\": \"1200 sq ft\",\n  \"milestonesCount\": 3\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Commercial Interiors Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Commercial Interiors\",\n  \"totalBudget\": 2500000,\n  \"duration\": 90,\n  \"projectDetails\": \"Office fitout for 5000 sq ft IT company with workstations and meeting rooms\",\n  \"area\": \"5000 sq ft\",\n  \"milestonesCount\": 6\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Event Management Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Event Management\",\n  \"totalBudget\": 500000,\n  \"duration\": 30,\n  \"projectDetails\": \"Corporate annual day event for 200 people with catering and entertainment\",\n  \"milestonesCount\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Farm Infrastructure Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Farm Infrastructure\",\n  \"totalBudget\": 1500000,\n  \"duration\": 120,\n  \"projectDetails\": \"Farm shed, borewell, and fencing for 2-acre agricultural land\",\n  \"area\": \"2 acres\",\n  \"milestonesCount\": 6\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Irrigation Automation Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Irrigation Automation\",\n  \"totalBudget\": 300000,\n  \"duration\": 25,\n  \"projectDetails\": \"Smart drip irrigation system with IoT sensors for 1 acre farm\",\n  \"area\": \"1 acre\",\n  \"milestonesCount\": 4\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Commercial Construction Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Commercial Construction\",\n  \"totalBudget\": 8000000,\n  \"duration\": 240,\n  \"projectDetails\": \"3-storey commercial building construction with parking and retail spaces\",\n  \"area\": \"10000 sq ft\",\n  \"milestonesCount\": 8\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Property Development Milestones",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serviceName\": \"Property Development\",\n  \"totalBudget\": 15000000,\n  \"duration\": 365,\n  \"projectDetails\": \"Residential township development with 20 plots and common amenities\",\n  \"area\": \"2 acres\",\n  \"milestonesCount\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8006/api/milestones/generate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8006",
+							"path": [
+								"api",
+								"milestones",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8006"
+		}
+	]
+}

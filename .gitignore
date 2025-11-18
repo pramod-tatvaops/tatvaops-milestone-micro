@@ -1,0 +1,27 @@
+node_modules/
+dist/
+logs/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+coverage/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+build/
+out/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Keep package.json and tsconfig.json
+!package.json
+!package-lock.json
+!tsconfig.json
